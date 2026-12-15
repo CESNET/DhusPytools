@@ -66,9 +66,9 @@ Custom filters could be defined in `filters.txt` file.
 # GSS Admin API Client
 Usage:
 ```
-gss-admin-client [-h] [--name NAME] [--data-file DATA_FILE] [-d] [--pretty]
-    {get,create,update,delete,dump}
-    [{datastores/hfs,consumers,producers,quotas,metadatastores/solr,datastores/timebased,swiftcredentials,jobs,datastores/swiftgroup,datastores/swift}]
+gss-admin-client [-h] [--name NAME] [--job-id UUID] [--data-file DATA_FILE] [-d] [--pretty]
+    {get,create,update,patch,delete,dump,run,pause,resume,cancel,dryrun}
+    [{datastores/hfs,consumers,producers,quotas,metadatastores/solr,datastores/timebased,swiftcredentials,jobs,datastores/swiftgroup,datastores/swift}] [IDENTIFIER]
 ```
 
 To get full parameter list run
@@ -84,8 +84,10 @@ You are required to change the `BASE_URL` within the script to match your admin-
 Get producers
 ```
 gss-admin-client get producers
-gss-admin-client get producers --name producer-name --pretty
+gss-admin-client get producers producer-name --pretty
 ```
+
+Identifiers can also be supplied with `--name` (`-n`), or `--job-id` for jobs.
 
 Update existing entity takes name directly from the json file
 ```
@@ -98,6 +100,23 @@ gss-admin-client dump
 ```
 
 It is possible to feed output of get/dump back to the api again.
+
+Get or create jobs
+```
+gss-admin-client get jobs
+gss-admin-client get jobs UUID --pretty
+gss-admin-client create jobs --data-file job.json
+```
+
+Job actions (`UUID` is the job's `jobId`)
+```
+gss-admin-client dryrun jobs UUID --pretty
+gss-admin-client run jobs UUID
+gss-admin-client pause jobs UUID
+gss-admin-client resume jobs UUID
+gss-admin-client cancel jobs UUID
+gss-admin-client delete jobs UUID
+```
 
 ## Basic Auth
 To use basic authentication one should change the `auth` line in the script.
